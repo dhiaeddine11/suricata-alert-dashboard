@@ -1,0 +1,12 @@
+[Unit]
+Description=PFA eve.json to SQLite parser
+After=suricata.service
+
+[Service]
+User=sensor
+ExecStart=/usr/bin/python3 /home/sensor/pfa-secure-network/parser/parser.py --log /var/log/suricata/eve.json --db /home/sensor/pfa/alerts.db --state /home/sensor/pfa/parser.state
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
